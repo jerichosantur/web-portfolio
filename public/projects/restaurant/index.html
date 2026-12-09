@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taste of Home</title>
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="">
+      <span>Taste of Home</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#meals">Meals</a>
+      <a href="#drinks">Drinks</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#contact">Contact</a>
+      <a class="cart-link" href="order.html">🛒 Order (<span id="count">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="hero-bg" src="images/hero.svg" alt="Restaurant food spread">
+    <div class="hero-text">
+      <img class="hero-logo" src="images/logo.svg" alt="Taste of Home logo">
+      <h1>Taste of Home</h1>
+      <p>Freshly cooked Filipino favorites at student-friendly prices.</p>
+      <a class="button" href="#meals">View Menu</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="category" id="meals">
+      <h2>Meals</h2>
+      <div class="menu" data-category="meals"></div>
+    </section>
+    <section class="category" id="drinks">
+      <h2>Drinks</h2>
+      <div class="menu" data-category="drinks"></div>
+    </section>
+    <section class="category" id="desserts">
+      <h2>Desserts</h2>
+      <div class="menu" data-category="desserts"></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Contact Us</h2>
+    <p>Blk 46 Lot 50 Area F, Brgy. San Pedro, CSJDM</p>
+    <p>09098901209</p>
+    <p>jerichossantur@gmail.com</p>
+    <p>Open daily, 9:00 AM to 8:00 PM</p>
+  </footer>
+
+  <script src="js/products.js?v=12"></script>
+  <script src="js/script.js?v=12"></script>
+</body>
+</html>

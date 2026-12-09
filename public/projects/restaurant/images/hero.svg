@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#8b5a2b"/>
+  <g fill="#fff8ee">
+    <circle cx="250" cy="170" r="140"/>
+    <circle cx="570" cy="190" r="120"/>
+    <circle cx="230" cy="450" r="120"/>
+    <circle cx="550" cy="440" r="140"/>
+  </g>
+  <g font-size="130" text-anchor="middle" dominant-baseline="central">
+    <text x="250" y="170">🍗</text>
+    <text x="570" y="190">🍲</text>
+    <text x="230" y="450">🍧</text>
+    <text x="550" y="440">🍚</text>
+  </g>
+</svg>

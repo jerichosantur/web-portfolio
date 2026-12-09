@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Order | Taste of Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css?v=11">
+  <style>
+    #added { margin: -8px 0 16px; text-align: center; font-weight: bold; color: #2e7d32; }
+    .picker, #options { display: flex; flex-direction: column; gap: 10px; }
+    .picker label, .label { font-size: 13px; font-weight: bold; }
+    .choose, .search { display: flex; align-items: center; gap: 8px; }
+    .thumb { flex: 0 0 56px; width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: #f1dfcb; font-size: 8px; overflow: hidden; }
+    #cart li > span { flex: 1; }
+    .actions { display: flex; flex-direction: column; gap: 8px; }
+    .actions button { padding: 8px 10px; border: 1px solid #e8712a; border-radius: 12px; background: #fff; color: #c2540f; }
+    .actions .remove { border-color: #c62828; color: #c62828; }
+    #name { text-transform: capitalize; }
+    #name::placeholder { text-transform: none; }
+    .outline { padding: 12px; border: 2px solid #e8712a; border-radius: 8px; background: #fff; color: #c2540f; font-weight: bold; }
+    .search input { flex: 1; min-width: 0; }
+    #map { position: relative; z-index: 0; height: 220px; border-radius: 12px; border: 1px solid #d6c4b0; }
+    .place { display: flex; align-items: center; gap: 10px; padding: 14px; border: 1px solid #d6c4b0; border-radius: 12px; background: #fffaf3; }
+    .place div { flex: 1; min-width: 0; line-height: 1.4; }
+    .place small { display: block; color: #6f5f52; }
+    .place button { border: 0; background: none; color: #c2540f; font-weight: bold; }
+    #area { display: none; }
+    #gcash { display: none; flex-direction: column; gap: 10px; padding: 12px; border-radius: 10px; background: #e8f1ff; line-height: 1.5; }
+    #gcash img { align-self: center; max-width: 140px; max-height: 60px; }
+    #invoice { display: none; max-width: 500px; margin: 20px auto; padding: 20px; background: #fff; line-height: 1.6; }
+    #invoice h2, #invoice .center { text-align: center; }
+    #invoice table { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 14px; }
+    #invoice td { padding: 8px 0; border-bottom: 1px dashed #bbb; vertical-align: top; }
+    #invoice td:last-child { text-align: right; }
+    #invoice .buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    body.done .navbar, body.done main { display: none; }
+    body.done #invoice { display: block; }
+    @media print { #invoice .buttons, #timer { display: none; } #invoice { margin: 0 auto; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">
+      <img src="images/logo.svg" alt="">
+      <span>Taste of Home</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="cart-link" href="index.html#meals">← Back to Menu</a>
+    </nav>
+  </header>
+
+  <main class="category">
+    <h2>Choose Your Order</h2>
+    <p id="added" role="status"></p>
+    <div class="order-box picker">
+      <div class="choose">
+        <img class="thumb" id="preview" alt="">
+        <select id="food" aria-label="Choose a food"></select>
+      </div>
+      <div id="options"></div>
+      <label>Quantity
+        <input id="qty" type="text" inputmode="numeric" maxlength="2" value="1">
+      </label>
+      <button class="button" id="add" type="button">Add to Order</button>
+    </div>
+
+    <h2>Your Order</h2>
+    <div class="order-box">
+      <ul id="cart"></ul>
+      <p class="total">Total: ₱<span id="total">0</span></p>
+    </div>
+
+    <h2>Delivery Details</h2>
+    <div class="order-box">
+      <form id="orderForm">
+        <input id="name" placeholder="Your full name" autocapitalize="words" required>
+        <input id="phone" type="tel" inputmode="numeric" placeholder="Phone number" maxlength="11" pattern="09[0-9]{9}" title="Enter an 11-digit number starting with 09" required>
+
+        <p class="label">Delivery location</p>
+        <button class="outline" id="locate" type="button">📍 Locate Me</button>
+        <div class="search">
+          <input id="search" placeholder="Barangay, city">
+          <button class="outline" id="find" type="button">Search</button>
+        </div>
+        <div id="map"></div>
+
+        <div class="place">
+          <span>📍</span>
+          <div>
+            <b id="placeTitle">No location yet</b>
+            <small id="placeText">Locate, search or tap the map.</small>
+          </div>
+          <button id="editPlace" type="button">Edit</button>
+        </div>
+        <textarea id="area" aria-label="Street, barangay, city" placeholder="Street, barangay, city, province"></textarea>
+
+        <label class="label" for="house">Address details</label>
+        <input id="house" placeholder="House no., block and lot" required>
+        <label class="label" for="notes">Delivery instructions (optional)</label>
+        <textarea id="notes" placeholder="Notes to rider"></textarea>
+
+        <label class="label" for="payment">Payment</label>
+        <select id="payment" required>
+          <option value="">Select payment mode</option>
+          <option>Cash on Delivery</option>
+          <option>GCash</option>
+        </select>
+        <div id="gcash">
+          <img src="images/gcash.png" alt="GCash">
+          <p>Send <b>₱<span id="gcashTotal">0</span></b> to GCash number <b>09098901209</b>.</p>
+        </div>
+        <button class="button" id="send" type="submit">Send Order</button>
+      </form>
+      <p id="status" role="status"></p>
+    </div>
+  </main>
+
+  <section id="invoice">
+    <h2>Taste of Home</h2>
+    <p class="center">Blk 46 Lot 50 Area F, Brgy. San Pedro, CSJDM<br>09098901209</p>
+    <p class="center"><b>INVOICE</b></p>
+    <p>Order no: <span id="invNumber"></span><br>
+      Date: <span id="invDate"></span><br>
+      Name: <span id="invName"></span><br>
+      Phone: <span id="invPhone"></span><br>
+      Address: <span id="invAddress"></span><br>
+      Payment: <span id="invPayment"></span></p>
+    <table id="invItems"></table>
+    <p class="total">Total: <span id="invTotal"></span></p>
+    <p class="center">Thank you for your order!</p>
+    <div class="buttons">
+      <button class="button" id="print" type="button">Print Invoice</button>
+      <a class="button" href="index.html">Back to Menu</a>
+    </div>
+    <p class="center" id="timer"></p>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/products.js?v=11"></script>
+  <script src="js/order.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="96" fill="#3b2012" stroke="#d9a441" stroke-width="5"/>
+  <circle cx="100" cy="100" r="62" fill="#fff5df" stroke="#d9a441" stroke-width="3"/>
+  <path id="top" d="M28 100 A72 72 0 0 1 172 100" fill="none"/>
+  <path id="bottom" d="M18 100 A82 82 0 0 0 182 100" fill="none"/>
+  <g fill="#f6d58e" font-family="Georgia, serif" font-weight="bold" text-anchor="middle">
+    <text font-size="17"><textPath href="#top" startOffset="50%">TASTE OF HOME</textPath></text>
+    <text font-size="12"><textPath href="#bottom" startOffset="50%">FILIPINO KITCHEN</textPath></text>
+  </g>
+  <g fill="#a3521c">
+    <path d="M60 116 A40 40 0 0 1 140 116 Z"/>
+    <circle cx="100" cy="72" r="6"/>
+    <rect x="53" y="120" width="94" height="7" rx="3"/>
+  </g>
+  <path d="M82 60 q-7 -7 0 -14 M118 60 q-7 -7 0 -14" fill="none" stroke="#a3521c" stroke-width="3" stroke-linecap="round"/>
+</svg>
